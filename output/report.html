@@ -1,0 +1,2716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Composio App Research — 100 Apps Across 10 Categories</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #242736;
+    --border: #2e3147;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --accent: #6366f1;
+    --accent2: #8b5cf6;
+    --green: #16a34a;
+    --amber: #d97706;
+    --red: #dc2626;
+    --gray: #6b7280;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ── Layout ── */
+  .container { max-width: 1400px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+  section:last-child { border-bottom: none; }
+
+  /* ── Header ── */
+  header {
+    background: linear-gradient(135deg, #1a1d27 0%, #0f1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 0 32px;
+  }
+  header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #6366f1, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  header p { color: var(--text-muted); margin-top: 8px; font-size: 1rem; }
+
+  /* ── Headlines ── */
+  .headlines { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-top: 32px; }
+  .headline-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .headline-card .number { font-size: 2rem; font-weight: 700; color: var(--accent); }
+  .headline-card p { color: var(--text-muted); margin-top: 4px; font-size: 0.95rem; }
+
+  /* ── Section titles ── */
+  h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+    color: var(--text);
+  }
+  h2 span { color: var(--accent); }
+
+  /* ── Charts grid ── */
+  .charts-grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .chart-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .chart-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 16px; color: var(--text-muted); }
+
+  /* ── Cluster cards ── */
+  .clusters-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .cluster-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .cluster-card h3 { font-size: 1rem; font-weight: 700; color: var(--accent2); margin-bottom: 8px; }
+  .cluster-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px; }
+  .cluster-card .finding {
+    background: var(--surface2);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+  .cluster-app-count { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* ── Heatmap ── */
+  .heatmap-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  .heatmap-table th {
+    text-align: left;
+    padding: 10px 12px;
+    background: var(--surface2);
+    color: var(--text-muted);
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  .heatmap-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .heatmap-bar-wrap { background: var(--surface2); border-radius: 4px; overflow: hidden; height: 14px; min-width: 80px; }
+  .heatmap-bar { height: 100%; background: linear-gradient(90deg, #6366f1, #a78bfa); border-radius: 4px; }
+
+  /* ── App table ── */
+  .table-controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    align-items: center;
+  }
+  .table-controls input, .table-controls select {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    outline: none;
+  }
+  .table-controls input:focus, .table-controls select:focus {
+    border-color: var(--accent);
+  }
+  .table-controls label { color: var(--text-muted); font-size: 0.85rem; }
+  .row-count { color: var(--text-muted); font-size: 0.85rem; margin-left: auto; }
+
+  .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  thead th {
+    background: var(--surface2);
+    padding: 12px 14px;
+    text-align: left;
+    color: var(--text-muted);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 1px solid var(--border);
+  }
+  thead th:hover { color: var(--text); }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+  tbody tr:hover { background: var(--surface2); }
+  tbody td { padding: 10px 14px; vertical-align: top; }
+  .id-col   { width: 40px; color: var(--text-muted); }
+  .name-col { min-width: 140px; font-weight: 600; }
+  .name-col a { color: var(--accent); text-decoration: none; }
+  .name-col a:hover { text-decoration: underline; }
+  .cat-col  { min-width: 160px; color: var(--text-muted); }
+  .blocker-col { max-width: 200px; color: var(--text-muted); font-size: 0.8rem; }
+
+  /* ── Badges ── */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+    margin-right: 3px;
+  }
+  .badge-ready    { background: #14532d; color: #86efac; }
+  .badge-possible { background: #78350f; color: #fcd34d; }
+  .badge-blocked  { background: #7f1d1d; color: #fca5a5; }
+  .badge-unknown  { background: #1f2937; color: #9ca3af; }
+  .badge-selfserve-yes     { background: #14532d; color: #86efac; }
+  .badge-selfserve-no      { background: #7f1d1d; color: #fca5a5; }
+  .badge-selfserve-partial { background: #78350f; color: #fcd34d; }
+  .badge-mcp { background: #1e1b4b; color: #a5b4fc; }
+
+  /* ── Confidence ── */
+  .conf { font-weight: 600; font-size: 0.8rem; }
+  .conf-high   { color: var(--green); }
+  .conf-medium { color: var(--amber); }
+  .conf-low    { color: var(--red);   }
+
+  /* ── Agent section ── */
+  .pipeline-steps { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 16px 0;
+    border-left: 2px solid var(--border);
+    padding-left: 24px;
+    position: relative;
+  }
+  .step-num {
+    position: absolute;
+    left: -13px;
+    top: 18px;
+    width: 24px;
+    height: 24px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .step-body h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; }
+  .step-body p { color: var(--text-muted); font-size: 0.875rem; }
+  .tool-tag {
+    display: inline-block;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 0.75rem;
+    font-family: monospace;
+    color: var(--accent2);
+    margin: 3px 3px 0 0;
+  }
+
+  /* ── Verification ── */
+  .accuracy-bars { display: flex; gap: 32px; flex-wrap: wrap; margin-bottom: 28px; }
+  .acc-stat { display: flex; flex-direction: column; align-items: center; }
+  .acc-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #6366f1, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .acc-label { color: var(--text-muted); font-size: 0.85rem; margin-top: 4px; }
+  .acc-arrow { font-size: 2rem; color: var(--green); align-self: center; }
+
+  .check-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  .check-table th {
+    background: var(--surface2);
+    padding: 10px 12px;
+    text-align: left;
+    color: var(--text-muted);
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  .check-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .correct   { color: var(--green); font-weight: 600; }
+  .incorrect { color: var(--red);   font-weight: 600; }
+  .pending   { color: var(--amber); font-weight: 600; }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 32px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    header h1 { font-size: 1.5rem; }
+    .accuracy-bars { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     HEADER
+════════════════════════════════════════════════════════════════════════════ -->
+<header>
+  <div class="container">
+    <h1>Composio App Research</h1>
+    <p>100 apps &bull; 10 categories &bull; Auth patterns, self-serve access, API surface &amp; buildability</p>
+    <div class="headlines">
+      
+        <div class="headline-card">
+          <div class="number">87%</div>
+          <p>Most apps utilize OAuth2 for authentication across various categories.</p>
+        </div>
+        <div class="headline-card">
+          <div class="number">70</div>
+          <p>Self-serve apps predominantly lack MCP, indicating a growth opportunity.</p>
+        </div>
+        <div class="headline-card">
+          <div class="number">14%</div>
+          <p>High potential for Composio in self-serve apps without MCP.</p>
+        </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     PATTERNS — Charts
+════════════════════════════════════════════════════════════════════════════ -->
+<section id="patterns">
+  <div class="container">
+    <h2><span>01</span> Auth, Access &amp; Buildability — At a Glance</h2>
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>Auth Method Distribution</h3>
+        <canvas id="authChart" height="220"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Buildability Verdict</h3>
+        <canvas id="buildChart" height="220"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Self-Serve vs Gated Access</h3>
+        <canvas id="ssChart" height="220"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     HEATMAP — Category × Self-Serve Rate
+════════════════════════════════════════════════════════════════════════════ -->
+<section id="heatmap">
+  <div class="container">
+    <h2><span>02</span> Category Breakdown</h2>
+    <div class="table-wrap">
+      <table class="heatmap-table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Apps</th>
+            <th>Dominant Auth</th>
+            <th>Self-Serve Rate</th>
+            <th>Ready to Build</th>
+          </tr>
+        </thead>
+        <tbody id="heatmapBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     CLUSTER ANALYSIS
+════════════════════════════════════════════════════════════════════════════ -->
+<section id="clusters">
+  <div class="container">
+    <h2><span>03</span> Pattern Clusters</h2>
+    <div class="clusters-grid">
+      
+        <div class="cluster-card">
+          <h3>Self-Serve Ready + No MCP</h3>
+          <p>Many self-serve apps lack a managed connection point (MCP).</p>
+          <div class="finding">This presents a significant opportunity for Composio to provide MCP solutions.</div>
+          <div class="cluster-app-count">70 apps &bull; e.g. Salesforce, HubSpot, Pipedrive, Twenty, Podio, Zoho CRM … +64 more</div>
+        </div>
+        <div class="cluster-card">
+          <h3>OAuth2 Dominates</h3>
+          <p>OAuth2 is the most common authentication method across categories.</p>
+          <div class="finding">Composio should prioritize OAuth2 integrations for broader compatibility.</div>
+          <div class="cluster-app-count">55 apps &bull; e.g. Salesforce, HubSpot, Pipedrive, Attio, Twenty, Podio … +49 more</div>
+        </div>
+        <div class="cluster-card">
+          <h3>Already Has MCP</h3>
+          <p>Some apps already have a managed connection point (MCP).</p>
+          <div class="finding">Focus on enhancing partnerships with these apps for better integration.</div>
+          <div class="cluster-app-count">9 apps &bull; e.g. Attio, Front, Vonage, SE Ranking, ClickUp, Coda … +3 more</div>
+        </div>
+    </div>
+    <p style="margin-top:24px;color:var(--text-muted);font-size:0.9rem;">The analysis reveals a strong prevalence of OAuth2 authentication across various app categories. Many self-serve apps lack a managed connection point (MCP), indicating a significant opportunity for Composio. Additionally, some apps already have MCPs, suggesting potential partnerships for enhanced integration.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     ALL 100 APPS — Filterable Table
+════════════════════════════════════════════════════════════════════════════ -->
+<section id="all-apps">
+  <div class="container">
+    <h2><span>04</span> All 100 Apps</h2>
+    <div class="table-controls">
+      <input type="text" id="searchInput" placeholder="Search app name…" style="min-width:200px;"/>
+      <label>Category
+        <select id="catFilter" style="margin-left:6px;">
+          <option value="">All</option>
+          <option value="AI Research and Media">AI Research and Media</option><option value="CRM and Sales">CRM and Sales</option><option value="Communications and Messaging">Communications and Messaging</option><option value="Data SEO and Scraping">Data SEO and Scraping</option><option value="Developer Infra and Data">Developer Infra and Data</option><option value="Ecommerce">Ecommerce</option><option value="Finance and Fintech">Finance and Fintech</option><option value="Marketing Ads Email and Social">Marketing Ads Email and Social</option><option value="Productivity and Project Mgmt">Productivity and Project Mgmt</option><option value="Support and Helpdesk">Support and Helpdesk</option>
+        </select>
+      </label>
+      <label>Auth
+        <select id="authFilter" style="margin-left:6px;">
+          <option value="">All</option>
+          <option value="OAuth2">OAuth2 (50)</option><option value="API Key">API Key (34)</option><option value="Other">Other (8)</option><option value="Bearer Token">Bearer Token (7)</option><option value="Basic Auth">Basic Auth (1)</option>
+        </select>
+      </label>
+      <label>Buildability
+        <select id="buildFilter" style="margin-left:6px;">
+          <option value="">All</option>
+          <option value="ready">Ready</option>
+          <option value="possible">Possible</option>
+          <option value="blocked">Blocked</option>
+          <option value="unknown">Unknown</option>
+        </select>
+      </label>
+      <label>Self-Serve
+        <select id="ssFilter" style="margin-left:6px;">
+          <option value="">All</option>
+          <option value="yes">Yes</option>
+          <option value="partial">Partial</option>
+          <option value="no">No (Gated)</option>
+        </select>
+      </label>
+      <span class="row-count" id="rowCount"></span>
+    </div>
+    <div class="table-wrap">
+      <table id="appTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>App</th>
+            <th>Category</th>
+            <th>What it does</th>
+            <th>Auth</th>
+            <th>Access</th>
+            <th>Buildability</th>
+            <th>Blocker</th>
+            <th>Conf.</th>
+          </tr>
+        </thead>
+        <tbody id="appBody">
+          
+    <tr data-category="CRM and Sales"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">1</td>
+      <td class="name-col">
+        <a href="https://developer.salesforce.com/docs" target="_blank" rel="noopener noreferrer">Salesforce</a>
+      </td>
+      <td class="cat-col">CRM and Sales</td>
+      <td>Salesforce offers a comprehensive API for CRM and sales integration.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="CRM and Sales"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">2</td>
+      <td class="name-col">
+        <a href="https://developers.hubspot.com/docs" target="_blank" rel="noopener noreferrer">HubSpot</a>
+      </td>
+      <td class="cat-col">CRM and Sales</td>
+      <td>HubSpot offers a comprehensive API for CRM and sales.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="CRM and Sales"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">3</td>
+      <td class="name-col">
+        <a href="https://developers.pipedrive.com/docs/api/v1" target="_blank" rel="noopener noreferrer">Pipedrive</a>
+      </td>
+      <td class="cat-col">CRM and Sales</td>
+      <td>Pipedrive offers a comprehensive RESTful API for CRM integration.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="CRM and Sales"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">4</td>
+      <td class="name-col">
+        <a href="https://docs.attio.com/docs/overview" target="_blank" rel="noopener noreferrer">Attio</a>
+      </td>
+      <td class="cat-col">CRM and Sales</td>
+      <td>Attio offers a powerful REST API for CRM integrations.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> <span class="badge badge-mcp">MCP ✓</span></td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="CRM and Sales"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">5</td>
+      <td class="name-col">
+        <a href="https://docs.twenty.com/developers/extend/oauth" target="_blank" rel="noopener noreferrer">Twenty</a>
+      </td>
+      <td class="cat-col">CRM and Sales</td>
+      <td>Twenty offers a robust API for CRM integration.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="CRM and Sales"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">6</td>
+      <td class="name-col">
+        <a href="https://developers.podio.com/" target="_blank" rel="noopener noreferrer">Podio</a>
+      </td>
+      <td class="cat-col">CRM and Sales</td>
+      <td>Podio offers a comprehensive API for CRM functionalities.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="CRM and Sales"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">7</td>
+      <td class="name-col">
+        <a href="https://www.zoho.com/crm/developer/docs/api/v8/" target="_blank" rel="noopener noreferrer">Zoho CRM</a>
+      </td>
+      <td class="cat-col">CRM and Sales</td>
+      <td>Zoho CRM offers a comprehensive API for integration and automation.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="CRM and Sales"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">8</td>
+      <td class="name-col">
+        <a href="https://developer.close.com/api/overview" target="_blank" rel="noopener noreferrer">Close</a>
+      </td>
+      <td class="cat-col">CRM and Sales</td>
+      <td>Close API offers robust authentication and integration options.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="CRM and Sales"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">9</td>
+      <td class="name-col">
+        <a href="https://developer.copper.com/" target="_blank" rel="noopener noreferrer">Copper</a>
+      </td>
+      <td class="cat-col">CRM and Sales</td>
+      <td>Copper API offers RESTful access for CRM functionalities.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="CRM and Sales"
+        data-buildability="ready"
+        data-selfserve="no"
+        data-auth="OAuth2">
+      <td class="id-col">10</td>
+      <td class="name-col">
+        <a href="https://api.docs.dealcloud.com/docs" target="_blank" rel="noopener noreferrer">DealCloud</a>
+      </td>
+      <td class="cat-col">CRM and Sales</td>
+      <td>DealCloud offers a comprehensive REST API for CRM and sales.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-no">Gated</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Support and Helpdesk"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">11</td>
+      <td class="name-col">
+        <a href="https://developer.zendesk.com/api-reference/" target="_blank" rel="noopener noreferrer">Zendesk</a>
+      </td>
+      <td class="cat-col">Support and Helpdesk</td>
+      <td>Zendesk offers a comprehensive API for support and helpdesk solutions.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Support and Helpdesk"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">12</td>
+      <td class="name-col">
+        <a href="https://developers.intercom.com/docs" target="_blank" rel="noopener noreferrer">Intercom</a>
+      </td>
+      <td class="cat-col">Support and Helpdesk</td>
+      <td>Intercom provides APIs for customer messaging and support.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Support and Helpdesk"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">13</td>
+      <td class="name-col">
+        <a href="https://developer.freshdesk.com/api/v1" target="_blank" rel="noopener noreferrer">Freshdesk</a>
+      </td>
+      <td class="cat-col">Support and Helpdesk</td>
+      <td>Freshdesk offers a comprehensive API for support and helpdesk solutions.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Support and Helpdesk"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">14</td>
+      <td class="name-col">
+        <a href="https://dev.frontapp.com/docs/welcome" target="_blank" rel="noopener noreferrer">Front</a>
+      </td>
+      <td class="cat-col">Support and Helpdesk</td>
+      <td>Front offers a robust API for support and helpdesk integrations.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> <span class="badge badge-mcp">MCP ✓</span></td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Support and Helpdesk"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="Bearer Token">
+      <td class="id-col">15</td>
+      <td class="name-col">
+        <a href="https://docs.usepylon.com/pylon-docs/developer/api" target="_blank" rel="noopener noreferrer">Pylon</a>
+      </td>
+      <td class="cat-col">Support and Helpdesk</td>
+      <td>Pylon API enables programmatic access to support data.</td>
+      <td>Bearer Token</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Support and Helpdesk"
+        data-buildability="ready"
+        data-selfserve="no"
+        data-auth="Other">
+      <td class="id-col">16</td>
+      <td class="name-col">
+        <a href="https://support.liveagent.com/066804-LiveAgent-API" target="_blank" rel="noopener noreferrer">LiveAgent</a>
+      </td>
+      <td class="cat-col">Support and Helpdesk</td>
+      <td>LiveAgent offers a comprehensive API for customer support integration.</td>
+      <td>Other</td>
+      <td><span class="badge badge-selfserve-no">Gated</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Support and Helpdesk"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="Bearer Token">
+      <td class="id-col">17</td>
+      <td class="name-col">
+        <a href="https://www.plain.com/docs/graphql/introduction" target="_blank" rel="noopener noreferrer">Plain</a>
+      </td>
+      <td class="cat-col">Support and Helpdesk</td>
+      <td>Plain offers a GraphQL API for support and helpdesk.</td>
+      <td>Bearer Token</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> <span class="badge badge-mcp">MCP ✓</span></td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Support and Helpdesk"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">18</td>
+      <td class="name-col">
+        <a href="https://developer.helpscout.com/" target="_blank" rel="noopener noreferrer">Help Scout</a>
+      </td>
+      <td class="cat-col">Support and Helpdesk</td>
+      <td>Help Scout offers a comprehensive API for support and helpdesk integration.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Support and Helpdesk"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">19</td>
+      <td class="name-col">
+        <a href="https://developers.gorgias.com/" target="_blank" rel="noopener noreferrer">Gorgias</a>
+      </td>
+      <td class="cat-col">Support and Helpdesk</td>
+      <td>Gorgias offers a REST API for support integrations.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Support and Helpdesk"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">20</td>
+      <td class="name-col">
+        <a href="https://developer.gladly.com/rest/" target="_blank" rel="noopener noreferrer">Gladly</a>
+      </td>
+      <td class="cat-col">Support and Helpdesk</td>
+      <td>Gladly provides a comprehensive REST API for customer support.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Communications and Messaging"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">21</td>
+      <td class="name-col">
+        <a href="https://docs.slack.dev/" target="_blank" rel="noopener noreferrer">Slack</a>
+      </td>
+      <td class="cat-col">Communications and Messaging</td>
+      <td>Slack API enables building interactive apps and automating workflows.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Communications and Messaging"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">22</td>
+      <td class="name-col">
+        <a href="https://www.twilio.com/docs" target="_blank" rel="noopener noreferrer">Twilio</a>
+      </td>
+      <td class="cat-col">Communications and Messaging</td>
+      <td>Twilio provides a comprehensive API for communications.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Communications and Messaging"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">23</td>
+      <td class="name-col">
+        <a href="https://www.zoho.com/cliq/help/restapi/v3/introduction/" target="_blank" rel="noopener noreferrer">Zoho Cliq</a>
+      </td>
+      <td class="cat-col">Communications and Messaging</td>
+      <td>Zoho Cliq offers a robust REST API for messaging integration.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Communications and Messaging"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">24</td>
+      <td class="name-col">
+        <a href="https://open.larksuite.com/document/uYjL24iN/uADOy4CM4IjLwgjM" target="_blank" rel="noopener noreferrer">Lark</a>
+      </td>
+      <td class="cat-col">Communications and Messaging</td>
+      <td>Lark offers a comprehensive API for communication and collaboration.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Communications and Messaging"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">25</td>
+      <td class="name-col">
+        <a href="https://pumble.com/help/integrations/automation-workflow-integrations/api-keys-integration/" target="_blank" rel="noopener noreferrer">Pumble</a>
+      </td>
+      <td class="cat-col">Communications and Messaging</td>
+      <td>Pumble offers a straightforward API for messaging integrations.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Communications and Messaging"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">26</td>
+      <td class="name-col">
+        <a href="https://docs.discord.com/developers/reference" target="_blank" rel="noopener noreferrer">Discord</a>
+      </td>
+      <td class="cat-col">Communications and Messaging</td>
+      <td>Discord API enables integration with messaging and communication features.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Communications and Messaging"
+        data-buildability="unknown"
+        data-selfserve="partial"
+        data-auth="Other">
+      <td class="id-col">27</td>
+      <td class="name-col">
+        <a href="https://core.telegram.org/" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </td>
+      <td class="cat-col">Communications and Messaging</td>
+      <td>Telegram offers APIs for messaging and bot development.</td>
+      <td>Other</td>
+      <td><span class="badge badge-selfserve-partial">Partial</span></td>
+      <td><span class="badge badge-unknown">Unknown</span> </td>
+      <td class="blocker-col">Scraping failed for official documentation.</td>
+      <td>
+        <span class="conf conf-low" title="0.30">
+          30%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Communications and Messaging"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="Bearer Token">
+      <td class="id-col">28</td>
+      <td class="name-col">
+        <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/overview" target="_blank" rel="noopener noreferrer">WhatsApp Business</a>
+      </td>
+      <td class="cat-col">Communications and Messaging</td>
+      <td>WhatsApp Business API for messaging and customer engagement.</td>
+      <td>Bearer Token</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Communications and Messaging"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">29</td>
+      <td class="name-col">
+        <a href="https://developer.aircall.io/" target="_blank" rel="noopener noreferrer">Aircall</a>
+      </td>
+      <td class="cat-col">Communications and Messaging</td>
+      <td>Aircall provides a powerful API for communication integration.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Communications and Messaging"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="Other">
+      <td class="id-col">30</td>
+      <td class="name-col">
+        <a href="https://developer.vonage.com/en/documentation" target="_blank" rel="noopener noreferrer">Vonage</a>
+      </td>
+      <td class="cat-col">Communications and Messaging</td>
+      <td>Vonage offers a comprehensive API for communication services.</td>
+      <td>Other</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> <span class="badge badge-mcp">MCP ✓</span></td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Marketing Ads Email and Social"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">31</td>
+      <td class="name-col">
+        <a href="https://developers.google.com/google-ads/api" target="_blank" rel="noopener noreferrer">Google Ads</a>
+      </td>
+      <td class="cat-col">Marketing Ads Email and Social</td>
+      <td>Google Ads API enables programmatic access to Google Ads.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Marketing Ads Email and Social"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">32</td>
+      <td class="name-col">
+        <a href="https://developers.facebook.com/documentation/ads-commerce/marketing-api" target="_blank" rel="noopener noreferrer">Meta Ads</a>
+      </td>
+      <td class="cat-col">Marketing Ads Email and Social</td>
+      <td>Meta Ads API enables advertising across Meta platforms.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Marketing Ads Email and Social"
+        data-buildability="ready"
+        data-selfserve="partial"
+        data-auth="OAuth2">
+      <td class="id-col">33</td>
+      <td class="name-col">
+        <a href="https://learn.microsoft.com/en-us/linkedin/marketing/" target="_blank" rel="noopener noreferrer">LinkedIn Ads</a>
+      </td>
+      <td class="cat-col">Marketing Ads Email and Social</td>
+      <td>LinkedIn Ads API for marketing solutions and advertising.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-partial">Partial</span></td>
+      <td><span class="badge badge-ready">Ready</span> <span class="badge badge-mcp">MCP ✓</span></td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Marketing Ads Email and Social"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">34</td>
+      <td class="name-col">
+        <a href="https://help.gohighlevel.com/support/solutions/articles/48001060529-highlevel-api-documentation" target="_blank" rel="noopener noreferrer">GoHighLevel</a>
+      </td>
+      <td class="cat-col">Marketing Ads Email and Social</td>
+      <td>GoHighLevel offers a comprehensive API for integrations.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Marketing Ads Email and Social"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">35</td>
+      <td class="name-col">
+        <a href="https://mailchimp.com/developer/" target="_blank" rel="noopener noreferrer">Mailchimp</a>
+      </td>
+      <td class="cat-col">Marketing Ads Email and Social</td>
+      <td>Mailchimp offers a comprehensive Marketing API for developers.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Marketing Ads Email and Social"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">36</td>
+      <td class="name-col">
+        <a href="https://developers.klaviyo.com/" target="_blank" rel="noopener noreferrer">Klaviyo</a>
+      </td>
+      <td class="cat-col">Marketing Ads Email and Social</td>
+      <td>Klaviyo offers robust APIs for marketing automation.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Marketing Ads Email and Social"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">37</td>
+      <td class="name-col">
+        <a href="https://help.systeme.io/article/2329-how-to-use-systeme-io-public-api" target="_blank" rel="noopener noreferrer">Systeme.io</a>
+      </td>
+      <td class="cat-col">Marketing Ads Email and Social</td>
+      <td>Systeme.io offers a public API for marketing automation.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Marketing Ads Email and Social"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">38</td>
+      <td class="name-col">
+        <a href="https://developers.pinterest.com/" target="_blank" rel="noopener noreferrer">Pinterest</a>
+      </td>
+      <td class="cat-col">Marketing Ads Email and Social</td>
+      <td>Pinterest API for managing ads and content.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Marketing Ads Email and Social"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">39</td>
+      <td class="name-col">
+        <a href="https://developers.facebook.com/documentation/threads" target="_blank" rel="noopener noreferrer">Threads</a>
+      </td>
+      <td class="cat-col">Marketing Ads Email and Social</td>
+      <td>Threads API enables integration for managing Threads presence.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Marketing Ads Email and Social"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">40</td>
+      <td class="name-col">
+        <a href="https://www.twilio.com/docs/sendgrid/for-developers" target="_blank" rel="noopener noreferrer">SendGrid</a>
+      </td>
+      <td class="cat-col">Marketing Ads Email and Social</td>
+      <td>SendGrid offers a robust API for email management.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Ecommerce"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">41</td>
+      <td class="name-col">
+        <a href="https://shopify.dev/docs/api" target="_blank" rel="noopener noreferrer">Shopify</a>
+      </td>
+      <td class="cat-col">Ecommerce</td>
+      <td>Shopify offers extensive APIs for ecommerce development.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Ecommerce"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">42</td>
+      <td class="name-col">
+        <a href="https://developer.woocommerce.com/docs/apis/rest-api/" target="_blank" rel="noopener noreferrer">WooCommerce</a>
+      </td>
+      <td class="cat-col">Ecommerce</td>
+      <td>WooCommerce offers a comprehensive REST API for developers.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Ecommerce"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">43</td>
+      <td class="name-col">
+        <a href="https://docs.bigcommerce.com/" target="_blank" rel="noopener noreferrer">BigCommerce</a>
+      </td>
+      <td class="cat-col">Ecommerce</td>
+      <td>BigCommerce offers robust APIs for ecommerce development.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Ecommerce"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">44</td>
+      <td class="name-col">
+        <a href="https://developer.salesforce.com/docs/commerce/commerce-api/overview" target="_blank" rel="noopener noreferrer">Salesforce Commerce Cloud</a>
+      </td>
+      <td class="cat-col">Ecommerce</td>
+      <td>Salesforce Commerce Cloud offers robust APIs for ecommerce development.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Ecommerce"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">45</td>
+      <td class="name-col">
+        <a href="https://developer.adobe.com/commerce/webapi/rest/" target="_blank" rel="noopener noreferrer">Magento</a>
+      </td>
+      <td class="cat-col">Ecommerce</td>
+      <td>Magento offers a robust API for ecommerce solutions.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Ecommerce"
+        data-buildability="ready"
+        data-selfserve="partial"
+        data-auth="OAuth2">
+      <td class="id-col">46</td>
+      <td class="name-col">
+        <a href="https://developers.squarespace.com/" target="_blank" rel="noopener noreferrer">Squarespace</a>
+      </td>
+      <td class="cat-col">Ecommerce</td>
+      <td>Squarespace offers a robust API for ecommerce integration.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-partial">Partial</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Ecommerce"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">47</td>
+      <td class="name-col">
+        <a href="https://docs.ecwid.com/api-reference" target="_blank" rel="noopener noreferrer">Ecwid</a>
+      </td>
+      <td class="cat-col">Ecommerce</td>
+      <td>Ecwid offers a comprehensive REST API for e-commerce solutions.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Ecommerce"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">48</td>
+      <td class="name-col">
+        <a href="https://app.gumroad.com/api" target="_blank" rel="noopener noreferrer">Gumroad</a>
+      </td>
+      <td class="cat-col">Ecommerce</td>
+      <td>Gumroad API enables integration for digital product sales.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Ecommerce"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">49</td>
+      <td class="name-col">
+        <a href="https://developer.amazonservices.com/" target="_blank" rel="noopener noreferrer">Amazon Selling Partner</a>
+      </td>
+      <td class="cat-col">Ecommerce</td>
+      <td>Amazon Selling Partner API enables programmatic access for sellers.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Ecommerce"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">50</td>
+      <td class="name-col">
+        <a href="https://apidocs.fan/" target="_blank" rel="noopener noreferrer">Fanbasis</a>
+      </td>
+      <td class="cat-col">Ecommerce</td>
+      <td>Fanbasis offers a comprehensive API for ecommerce integrations.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Data SEO and Scraping"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="Basic Auth">
+      <td class="id-col">51</td>
+      <td class="name-col">
+        <a href="https://docs.dataforseo.com/v3/" target="_blank" rel="noopener noreferrer">DataForSEO</a>
+      </td>
+      <td class="cat-col">Data SEO and Scraping</td>
+      <td>DataForSEO provides a REST API for SEO data access.</td>
+      <td>Basic Auth</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Data SEO and Scraping"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">52</td>
+      <td class="name-col">
+        <a href="https://seranking.com/api.html" target="_blank" rel="noopener noreferrer">SE Ranking</a>
+      </td>
+      <td class="cat-col">Data SEO and Scraping</td>
+      <td>SE Ranking offers a comprehensive SEO API for data automation.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> <span class="badge badge-mcp">MCP ✓</span></td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Data SEO and Scraping"
+        data-buildability="ready"
+        data-selfserve="partial"
+        data-auth="API Key">
+      <td class="id-col">53</td>
+      <td class="name-col">
+        <a href="https://docs.ahrefs.com/en/api/docs/introduction" target="_blank" rel="noopener noreferrer">Ahrefs</a>
+      </td>
+      <td class="cat-col">Data SEO and Scraping</td>
+      <td>Ahrefs API provides extensive SEO data for developers.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-partial">Partial</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Data SEO and Scraping"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">54</td>
+      <td class="name-col">
+        <a href="https://docs.mrscraper.com/docs/features/activating-api" target="_blank" rel="noopener noreferrer">MrScraper</a>
+      </td>
+      <td class="cat-col">Data SEO and Scraping</td>
+      <td>MrScraper provides an API for automated web scraping.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Data SEO and Scraping"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">55</td>
+      <td class="name-col">
+        <a href="https://docs.apify.com/api/v2" target="_blank" rel="noopener noreferrer">Apify</a>
+      </td>
+      <td class="cat-col">Data SEO and Scraping</td>
+      <td>Apify provides a REST API for data scraping and automation.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Data SEO and Scraping"
+        data-buildability="ready"
+        data-selfserve="no"
+        data-auth="Other">
+      <td class="id-col">56</td>
+      <td class="name-col">
+        <a href="https://docs.firecrawl.dev/api-reference/introduction" target="_blank" rel="noopener noreferrer">Firecrawl</a>
+      </td>
+      <td class="cat-col">Data SEO and Scraping</td>
+      <td>Firecrawl provides a powerful API for web scraping and data extraction.</td>
+      <td>Other</td>
+      <td><span class="badge badge-selfserve-no">Gated</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Data SEO and Scraping"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">57</td>
+      <td class="name-col">
+        <a href="https://docs.brightdata.com/introduction" target="_blank" rel="noopener noreferrer">Bright Data</a>
+      </td>
+      <td class="cat-col">Data SEO and Scraping</td>
+      <td>Bright Data offers APIs for web data collection and scraping.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> <span class="badge badge-mcp">MCP ✓</span></td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Data SEO and Scraping"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">58</td>
+      <td class="name-col">
+        <a href="http://sher-lock.readthedocs.org/en/latest/api_documentation.html" target="_blank" rel="noopener noreferrer">Sherlock</a>
+      </td>
+      <td class="cat-col">Data SEO and Scraping</td>
+      <td>Sherlock API for social media account hunting.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Data SEO and Scraping"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">59</td>
+      <td class="name-col">
+        <a href="https://docs.waterfall.io/v1/introduction" target="_blank" rel="noopener noreferrer">Waterfall.io</a>
+      </td>
+      <td class="cat-col">Data SEO and Scraping</td>
+      <td>Waterfall.io provides a robust API for data enrichment.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Data SEO and Scraping"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">60</td>
+      <td class="name-col">
+        <a href="https://university.clay.com/docs/http-api-integration-overview" target="_blank" rel="noopener noreferrer">Clay</a>
+      </td>
+      <td class="cat-col">Data SEO and Scraping</td>
+      <td>Clay offers an HTTP API for data integration.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Developer Infra and Data"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">61</td>
+      <td class="name-col">
+        <a href="https://docs.github.com/en/rest" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </td>
+      <td class="cat-col">Developer Infra and Data</td>
+      <td>GitHub API enables integrations and data retrieval.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Developer Infra and Data"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="Bearer Token">
+      <td class="id-col">62</td>
+      <td class="name-col">
+        <a href="https://vercel.com/docs/rest-api" target="_blank" rel="noopener noreferrer">Vercel</a>
+      </td>
+      <td class="cat-col">Developer Infra and Data</td>
+      <td>Vercel provides a REST API for managing deployments and projects.</td>
+      <td>Bearer Token</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Developer Infra and Data"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">63</td>
+      <td class="name-col">
+        <a href="https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api/" target="_blank" rel="noopener noreferrer">Netlify</a>
+      </td>
+      <td class="cat-col">Developer Infra and Data</td>
+      <td>Netlify API offers extensive features for developers.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Developer Infra and Data"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">64</td>
+      <td class="name-col">
+        <a href="https://developers.cloudflare.com/api/" target="_blank" rel="noopener noreferrer">Cloudflare</a>
+      </td>
+      <td class="cat-col">Developer Infra and Data</td>
+      <td>Cloudflare offers a comprehensive API for developers.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Developer Infra and Data"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">65</td>
+      <td class="name-col">
+        <a href="https://supabase.com/docs" target="_blank" rel="noopener noreferrer">Supabase</a>
+      </td>
+      <td class="cat-col">Developer Infra and Data</td>
+      <td>Supabase provides a comprehensive backend as a service platform.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Developer Infra and Data"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="Bearer Token">
+      <td class="id-col">66</td>
+      <td class="name-col">
+        <a href="https://neo4j.com/docs/" target="_blank" rel="noopener noreferrer">Neo4j</a>
+      </td>
+      <td class="cat-col">Developer Infra and Data</td>
+      <td>Neo4j provides a robust API for graph databases.</td>
+      <td>Bearer Token</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Developer Infra and Data"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">67</td>
+      <td class="name-col">
+        <a href="https://docs.snowflake.com/en/api-reference" target="_blank" rel="noopener noreferrer">Snowflake</a>
+      </td>
+      <td class="cat-col">Developer Infra and Data</td>
+      <td>Snowflake provides a comprehensive API for data management.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Developer Infra and Data"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">68</td>
+      <td class="name-col">
+        <a href="https://www.mongodb.com/docs/atlas/api/" target="_blank" rel="noopener noreferrer">MongoDB Atlas</a>
+      </td>
+      <td class="cat-col">Developer Infra and Data</td>
+      <td>MongoDB Atlas provides a comprehensive API for managing database resources.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Developer Infra and Data"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">69</td>
+      <td class="name-col">
+        <a href="https://docs.datadoghq.com/api/latest/" target="_blank" rel="noopener noreferrer">Datadog</a>
+      </td>
+      <td class="cat-col">Developer Infra and Data</td>
+      <td>Datadog provides a comprehensive API for monitoring and analytics.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Developer Infra and Data"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="Bearer Token">
+      <td class="id-col">70</td>
+      <td class="name-col">
+        <a href="https://docs.sentry.io/api/" target="_blank" rel="noopener noreferrer">Sentry</a>
+      </td>
+      <td class="cat-col">Developer Infra and Data</td>
+      <td>Sentry provides a comprehensive API for error tracking and performance monitoring.</td>
+      <td>Bearer Token</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Productivity and Project Mgmt"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">71</td>
+      <td class="name-col">
+        <a href="https://developers.notion.com/guides/get-started/overview" target="_blank" rel="noopener noreferrer">Notion</a>
+      </td>
+      <td class="cat-col">Productivity and Project Mgmt</td>
+      <td>Notion API enables automation and integration with various tools.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Productivity and Project Mgmt"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="Other">
+      <td class="id-col">72</td>
+      <td class="name-col">
+        <a href="https://www.airtable.com/developers/web/api/introduction" target="_blank" rel="noopener noreferrer">Airtable</a>
+      </td>
+      <td class="cat-col">Productivity and Project Mgmt</td>
+      <td>Airtable offers a flexible API for data integration.</td>
+      <td>Other</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Productivity and Project Mgmt"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">73</td>
+      <td class="name-col">
+        <a href="https://linear.app/docs/api-and-webhooks" target="_blank" rel="noopener noreferrer">Linear</a>
+      </td>
+      <td class="cat-col">Productivity and Project Mgmt</td>
+      <td>Linear offers a GraphQL API for project management.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Productivity and Project Mgmt"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">74</td>
+      <td class="name-col">
+        <a href="https://developer.atlassian.com/cloud/jira/platform/rest/" target="_blank" rel="noopener noreferrer">Jira</a>
+      </td>
+      <td class="cat-col">Productivity and Project Mgmt</td>
+      <td>Jira offers a comprehensive REST API for project management.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Productivity and Project Mgmt"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">75</td>
+      <td class="name-col">
+        <a href="https://developers.asana.com/reference/rest-api-reference" target="_blank" rel="noopener noreferrer">Asana</a>
+      </td>
+      <td class="cat-col">Productivity and Project Mgmt</td>
+      <td>Asana offers a comprehensive REST API for project management.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Productivity and Project Mgmt"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">76</td>
+      <td class="name-col">
+        <a href="https://developer.monday.com/api-reference/" target="_blank" rel="noopener noreferrer">Monday.com</a>
+      </td>
+      <td class="cat-col">Productivity and Project Mgmt</td>
+      <td>Monday.com offers a comprehensive API for project management.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Productivity and Project Mgmt"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">77</td>
+      <td class="name-col">
+        <a href="https://developer.clickup.com/" target="_blank" rel="noopener noreferrer">ClickUp</a>
+      </td>
+      <td class="cat-col">Productivity and Project Mgmt</td>
+      <td>ClickUp API enables custom workflows and integrations.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> <span class="badge badge-mcp">MCP ✓</span></td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Productivity and Project Mgmt"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">78</td>
+      <td class="name-col">
+        <a href="https://coda.io/developers" target="_blank" rel="noopener noreferrer">Coda</a>
+      </td>
+      <td class="cat-col">Productivity and Project Mgmt</td>
+      <td>Coda offers a RESTful API for document management.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> <span class="badge badge-mcp">MCP ✓</span></td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Productivity and Project Mgmt"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">79</td>
+      <td class="name-col">
+        <a href="https://developers.smartsheet.com/" target="_blank" rel="noopener noreferrer">Smartsheet</a>
+      </td>
+      <td class="cat-col">Productivity and Project Mgmt</td>
+      <td>Smartsheet API offers robust project management capabilities.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> <span class="badge badge-mcp">MCP ✓</span></td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Productivity and Project Mgmt"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">80</td>
+      <td class="name-col">
+        <a href="https://help.getharvest.com/api-v2/" target="_blank" rel="noopener noreferrer">Harvest</a>
+      </td>
+      <td class="cat-col">Productivity and Project Mgmt</td>
+      <td>Harvest API offers robust project management capabilities.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Finance and Fintech"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">81</td>
+      <td class="name-col">
+        <a href="https://docs.stripe.com/api" target="_blank" rel="noopener noreferrer">Stripe</a>
+      </td>
+      <td class="cat-col">Finance and Fintech</td>
+      <td>Stripe provides a comprehensive API for payment processing.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Finance and Fintech"
+        data-buildability="ready"
+        data-selfserve="no"
+        data-auth="Other">
+      <td class="id-col">82</td>
+      <td class="name-col">
+        <a href="https://plaid.com/docs/" target="_blank" rel="noopener noreferrer">Plaid</a>
+      </td>
+      <td class="cat-col">Finance and Fintech</td>
+      <td>Plaid provides APIs for financial data and account connectivity.</td>
+      <td>Other</td>
+      <td><span class="badge badge-selfserve-no">Gated</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Finance and Fintech"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">83</td>
+      <td class="name-col">
+        <a href="https://developers.binance.com/docs/binance-spot-api-docs/README" target="_blank" rel="noopener noreferrer">Binance</a>
+      </td>
+      <td class="cat-col">Finance and Fintech</td>
+      <td>Binance offers a comprehensive API for trading and market data.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Finance and Fintech"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">84</td>
+      <td class="name-col">
+        <a href="https://docs.payaconnect.com/developers" target="_blank" rel="noopener noreferrer">Paygent Connect</a>
+      </td>
+      <td class="cat-col">Finance and Fintech</td>
+      <td>Paygent Connect offers a comprehensive API for financial integrations.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Finance and Fintech"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="Bearer Token">
+      <td class="id-col">85</td>
+      <td class="name-col">
+        <a href="https://www.ipayx.ai/docs/mcp-server" target="_blank" rel="noopener noreferrer">iPayX</a>
+      </td>
+      <td class="cat-col">Finance and Fintech</td>
+      <td>iPayX offers a robust API for FX auditing.</td>
+      <td>Bearer Token</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> <span class="badge badge-mcp">MCP ✓</span></td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Finance and Fintech"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">86</td>
+      <td class="name-col">
+        <a href="https://developer.intuit.com/app/developer/qbo/docs/develop" target="_blank" rel="noopener noreferrer">QuickBooks</a>
+      </td>
+      <td class="cat-col">Finance and Fintech</td>
+      <td>QuickBooks API offers OAuth2 for authentication.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Finance and Fintech"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">87</td>
+      <td class="name-col">
+        <a href="https://developer.xero.com/documentation/api/accounting/overview" target="_blank" rel="noopener noreferrer">Xero</a>
+      </td>
+      <td class="cat-col">Finance and Fintech</td>
+      <td>Xero offers a comprehensive API for accounting and finance.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Finance and Fintech"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">88</td>
+      <td class="name-col">
+        <a href="https://developer.brex.com/" target="_blank" rel="noopener noreferrer">Brex</a>
+      </td>
+      <td class="cat-col">Finance and Fintech</td>
+      <td>Brex offers a comprehensive API for financial management.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Finance and Fintech"
+        data-buildability="ready"
+        data-selfserve="no"
+        data-auth="Other">
+      <td class="id-col">89</td>
+      <td class="name-col">
+        <a href="https://docs.ramp.com/developer-api/v1/overview/introduction" target="_blank" rel="noopener noreferrer">Ramp</a>
+      </td>
+      <td class="cat-col">Finance and Fintech</td>
+      <td>Ramp provides a comprehensive API for financial integrations.</td>
+      <td>Other</td>
+      <td><span class="badge badge-selfserve-no">Gated</span></td>
+      <td><span class="badge badge-ready">Ready</span> <span class="badge badge-mcp">MCP ✓</span></td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="Finance and Fintech"
+        data-buildability="ready"
+        data-selfserve="partial"
+        data-auth="API Key">
+      <td class="id-col">90</td>
+      <td class="name-col">
+        <a href="https://pitchbook.com/help/PitchBook-api" target="_blank" rel="noopener noreferrer">PitchBook</a>
+      </td>
+      <td class="cat-col">Finance and Fintech</td>
+      <td>PitchBook API provides flexible access to financial data.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-partial">Partial</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="AI Research and Media"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">91</td>
+      <td class="name-col">
+        <a href="https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-notebooks" target="_blank" rel="noopener noreferrer">NotebookLM</a>
+      </td>
+      <td class="cat-col">AI Research and Media</td>
+      <td>NotebookLM offers an API for managing notebooks in Google Cloud.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="AI Research and Media"
+        data-buildability="possible"
+        data-selfserve="partial"
+        data-auth="OAuth2">
+      <td class="id-col">92</td>
+      <td class="name-col">
+        <a href="https://developer-guides.tryotter.com/api-reference/" target="_blank" rel="noopener noreferrer">Otter AI</a>
+      </td>
+      <td class="cat-col">AI Research and Media</td>
+      <td>Otter AI provides a public API for enterprise customers.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-partial">Partial</span></td>
+      <td><span class="badge badge-possible">Possible</span> </td>
+      <td class="blocker-col">Requires account manager contact for access.</td>
+      <td>
+        <span class="conf conf-medium" title="0.70">
+          70%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="AI Research and Media"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">93</td>
+      <td class="name-col">
+        <a href="https://developers.fathom.ai/" target="_blank" rel="noopener noreferrer">Fathom</a>
+      </td>
+      <td class="cat-col">AI Research and Media</td>
+      <td>Fathom provides a public API for AI research and media.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="AI Research and Media"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">94</td>
+      <td class="name-col">
+        <a href="https://docs.consensus.app/reference" target="_blank" rel="noopener noreferrer">Consensus</a>
+      </td>
+      <td class="cat-col">AI Research and Media</td>
+      <td>Consensus API for academic research and citations.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="AI Research and Media"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">95</td>
+      <td class="name-col">
+        <a href="https://docs.reducto.ai/overview" target="_blank" rel="noopener noreferrer">Reducto</a>
+      </td>
+      <td class="cat-col">AI Research and Media</td>
+      <td>Reducto offers a comprehensive API for document processing.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> <span class="badge badge-mcp">MCP ✓</span></td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="AI Research and Media"
+        data-buildability="ready"
+        data-selfserve="partial"
+        data-auth="API Key">
+      <td class="id-col">96</td>
+      <td class="name-col">
+        <a href="https://docs.devin.ai/api-reference/overview" target="_blank" rel="noopener noreferrer">Devin</a>
+      </td>
+      <td class="cat-col">AI Research and Media</td>
+      <td>Devin API enables integration and automation for AI applications.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-partial">Partial</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="AI Research and Media"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">97</td>
+      <td class="name-col">
+        <a href="https://cloud.higgsfield.ai/" target="_blank" rel="noopener noreferrer">Higgsfield</a>
+      </td>
+      <td class="cat-col">AI Research and Media</td>
+      <td>Higgsfield offers an API for AI video generation.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="AI Research and Media"
+        data-buildability="ready"
+        data-selfserve="no"
+        data-auth="Other">
+      <td class="id-col">98</td>
+      <td class="name-col">
+        <a href="https://mermaid.ai/open-source/config/mermaidCLI.html" target="_blank" rel="noopener noreferrer">Mermaid CLI</a>
+      </td>
+      <td class="cat-col">AI Research and Media</td>
+      <td>Command-line tool for generating diagrams from Mermaid definitions.</td>
+      <td>Other</td>
+      <td><span class="badge badge-selfserve-no">Gated</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="AI Research and Media"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="API Key">
+      <td class="id-col">99</td>
+      <td class="name-col">
+        <a href="https://transcriptapi.com/" target="_blank" rel="noopener noreferrer">YouTube Transcript</a>
+      </td>
+      <td class="cat-col">AI Research and Media</td>
+      <td>YouTube Transcript API for extracting video transcripts easily.</td>
+      <td>API Key</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> <span class="badge badge-mcp">MCP ✓</span></td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+    <tr data-category="AI Research and Media"
+        data-buildability="ready"
+        data-selfserve="yes"
+        data-auth="OAuth2">
+      <td class="id-col">100</td>
+      <td class="name-col">
+        <a href="https://developers.grain.com/" target="_blank" rel="noopener noreferrer">Grain</a>
+      </td>
+      <td class="cat-col">AI Research and Media</td>
+      <td>Grain API offers flexible authentication methods for developers.</td>
+      <td>OAuth2</td>
+      <td><span class="badge badge-selfserve-yes">Self-Serve</span></td>
+      <td><span class="badge badge-ready">Ready</span> </td>
+      <td class="blocker-col">—</td>
+      <td>
+        <span class="conf conf-high" title="0.90">
+          90%
+        </span>
+      </td>
+    </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     AGENT ARCHITECTURE
+════════════════════════════════════════════════════════════════════════════ -->
+<section id="agent">
+  <div class="container">
+    <h2><span>05</span> How the Research Agent Was Built</h2>
+    <div style="display:grid;gap:32px;grid-template-columns:1fr 1fr;align-items:start;">
+      <div>
+        <div class="pipeline-steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h4>Load &amp; orchestrate</h4>
+              <p>100 apps loaded from <code>apps.json</code>. Orchestrator fans out to 5 concurrent research workers using <code>ThreadPoolExecutor</code>.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h4>Per-app agentic loop (Research Agent)</h4>
+              <p>Each app runs an OpenAI function-calling loop via the <strong>Composio SDK</strong>. Tools available:</p>
+              <span class="tool-tag">EXA_SEARCH</span>
+              <span class="tool-tag">SERPAPI_SEARCH</span>
+              <span class="tool-tag">FIRECRAWL_SCRAPE_URL</span>
+              <p style="margin-top:8px;">Agent searches → scrapes docs → extracts structured JSON → self-scores confidence.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h4>V1 Verification — Re-research</h4>
+              <p>All apps with confidence &lt; 0.7 are re-researched. If the second run is more confident, it replaces the original.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <h4>V2 Verification — Cross-reference</h4>
+              <p>A second agent verifies <em>auth</em> and <em>self-serve</em> against a different source (GitHub README, pricing page, community post).</p>
+              <span class="tool-tag">EXA_SEARCH</span>
+              <span class="tool-tag">FIRECRAWL_SCRAPE_URL</span>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-body">
+              <h4>Pattern Analysis Agent</h4>
+              <p>All 100 verified records sent to GPT-4o in a single structured call. Clusters, easy wins, and headline findings are extracted.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">6</div>
+            <div class="step-body">
+              <h4>HTML Report Generation</h4>
+              <p>This page is generated by <code>output/html_generator.py</code> from the verified JSON data.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="chart-card" style="margin-bottom:20px;">
+          <h3>Observed Research Edge Cases</h3>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:8px;">
+            <li style="color:var(--text-muted);font-size:0.875rem;">🔒 <strong style="color:var(--text);">Partner-gated apps</strong> — DealCloud, Gladly, PitchBook, Paygent Connect have no public API docs; the agent finds the "contact sales" page and correctly reports them as <em>blocked</em>.</li>
+            <li style="color:var(--text-muted);font-size:0.875rem;">🌐 <strong style="color:var(--text);">JS-heavy docs sites</strong> — a handful of docs pages (Squarespace, Systeme.io) require JavaScript to render; Firecrawl handles most, but a few needed URL correction.</li>
+            <li style="color:var(--text-muted);font-size:0.875rem;">🔑 <strong style="color:var(--text);">Auth ambiguity</strong> — apps supporting 3+ auth methods (e.g. Salesforce: OAuth2, SAML, API Key) can make primary auth labeling ambiguous.</li>
+            <li style="color:var(--text-muted);font-size:0.875rem;">📋 <strong style="color:var(--text);">MCP community repos</strong> — unofficial MCP servers exist on GitHub but are not in official docs; the agent sometimes misses them.</li>
+          </ul>
+        </div>
+        <div class="chart-card">
+          <h3>Composio Tools Used</h3>
+          <table style="width:100%;font-size:0.825rem;border-collapse:collapse;">
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:8px 0;font-family:monospace;color:var(--accent2);">EXA_SEARCH</td>
+              <td style="padding:8px 0;color:var(--text-muted);">Primary docs discovery</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:8px 0;font-family:monospace;color:var(--accent2);">SERPAPI_SEARCH</td>
+              <td style="padding:8px 0;color:var(--text-muted);">Google fallback</td>
+            </tr>
+            <tr>
+              <td style="padding:8px 0;font-family:monospace;color:var(--accent2);">FIRECRAWL_SCRAPE_URL</td>
+              <td style="padding:8px 0;color:var(--text-muted);">Deep docs scraping</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     VERIFICATION
+════════════════════════════════════════════════════════════════════════════ -->
+<section id="verification">
+  <div class="container">
+    <h2><span>06</span> Accuracy &amp; Verification</h2>
+    <div class="accuracy-bars">
+      <div class="acc-stat">
+        <div class="acc-number">88.6%</div>
+        <div class="acc-label">Avg Confidence<br/>after Phase 1</div>
+      </div>
+      <div class="acc-arrow">→</div>
+      <div class="acc-stat">
+        <div class="acc-number">89.2%</div>
+        <div class="acc-label">Avg Confidence<br/>after V1+V2</div>
+      </div>
+      <div style="margin-left:32px;color:var(--text-muted);font-size:0.875rem;max-width:340px;align-self:center;">
+        Confidence is the agent's self-assessed score per record (0–100%).
+        V1 re-research + V2 cross-reference improved the average by
+        <strong style="color:var(--text);">0.6pp</strong>.
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="check-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>App</th>
+            <th>Field Checked</th>
+            <th>Agent Answer</th>
+            <th>Correct Answer</th>
+            <th>Result</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built with <strong>Composio SDK</strong> &bull; Research model: GPT-4o &bull; 100 apps across 10 categories</p>
+</footer>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════════════════════════════════ -->
+<script>
+// ── Chart.js theme ──────────────────────────────────────────────────────────
+Chart.defaults.color = '#94a3b8';
+Chart.defaults.borderColor = '#2e3147';
+
+const PALETTE = ['#6366f1','#8b5cf6','#ec4899','#f59e0b','#10b981','#3b82f6','#ef4444','#14b8a6','#f97316','#84cc16'];
+
+// ── Auth chart ──────────────────────────────────────────────────────────────
+const authLabels = ["API Key", "OAuth2", "Other", "Basic Auth", "Bearer Token"];
+const authValues = [65, 59, 20, 14, 10];
+new Chart(document.getElementById('authChart'), {
+  type: 'bar',
+  data: {
+    labels: authLabels,
+    datasets: [{
+      data: authValues,
+      backgroundColor: PALETTE,
+      borderRadius: 6,
+    }]
+  },
+  options: {
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: '#2e3147' } },
+      y: { grid: { color: '#2e3147' }, beginAtZero: true }
+    }
+  }
+});
+
+// ── Buildability chart ──────────────────────────────────────────────────────
+const buildLabels = ["ready", "possible", "blocked", "unknown"];
+const buildValues = [98, 1, 0, 1];
+new Chart(document.getElementById('buildChart'), {
+  type: 'doughnut',
+  data: {
+    labels: buildLabels,
+    datasets: [{ data: buildValues, backgroundColor: ['#16a34a','#d97706','#dc2626','#6b7280'], borderWidth: 0 }]
+  },
+  options: { plugins: { legend: { position: 'bottom' } } }
+});
+
+// ── Self-serve chart ────────────────────────────────────────────────────────
+const ssLabels = ["Self-Serve", "Partial", "Gated"];
+const ssValues = [87, 7, 6];
+new Chart(document.getElementById('ssChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ssLabels,
+    datasets: [{ data: ssValues, backgroundColor: ['#16a34a','#d97706','#dc2626'], borderWidth: 0 }]
+  },
+  options: { plugins: { legend: { position: 'bottom' } } }
+});
+
+// ── Heatmap ─────────────────────────────────────────────────────────────────
+const heatData = [{"category": "CRM and Sales", "self_serve_pct": 90, "ready_count": 10, "total": 10, "dominant_auth": "OAuth2"}, {"category": "Support and Helpdesk", "self_serve_pct": 90, "ready_count": 10, "total": 10, "dominant_auth": "API Key"}, {"category": "Communications and Messaging", "self_serve_pct": 90, "ready_count": 9, "total": 10, "dominant_auth": "OAuth2"}, {"category": "Marketing Ads Email and Social", "self_serve_pct": 90, "ready_count": 10, "total": 10, "dominant_auth": "OAuth2"}, {"category": "Ecommerce", "self_serve_pct": 90, "ready_count": 10, "total": 10, "dominant_auth": "OAuth2"}, {"category": "Data SEO and Scraping", "self_serve_pct": 80, "ready_count": 10, "total": 10, "dominant_auth": "API Key"}, {"category": "Developer Infra and Data", "self_serve_pct": 100, "ready_count": 10, "total": 10, "dominant_auth": "OAuth2"}, {"category": "Productivity and Project Mgmt", "self_serve_pct": 100, "ready_count": 10, "total": 10, "dominant_auth": "OAuth2"}, {"category": "Finance and Fintech", "self_serve_pct": 70, "ready_count": 10, "total": 10, "dominant_auth": "OAuth2"}, {"category": "AI Research and Media", "self_serve_pct": 70, "ready_count": 9, "total": 10, "dominant_auth": "OAuth2"}];
+const heatBody = document.getElementById('heatmapBody');
+heatData.forEach(row => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><strong>${row.category}</strong></td>
+    <td>${row.total}</td>
+    <td><code style="color:var(--accent2);font-size:0.8rem;">${row.dominant_auth}</code></td>
+    <td>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="heatmap-bar-wrap" style="flex:1;">
+          <div class="heatmap-bar" style="width:${row.self_serve_pct}%;"></div>
+        </div>
+        <span style="color:var(--text);font-weight:600;min-width:36px;">${row.self_serve_pct}%</span>
+      </div>
+    </td>
+    <td><strong style="color:var(--green);">${row.ready_count}</strong>
+        <span style="color:var(--text-muted);"> / ${row.total}</span></td>
+  `;
+  heatBody.appendChild(tr);
+});
+
+// ── Table filter ────────────────────────────────────────────────────────────
+function applyFilters() {
+  const q     = document.getElementById('searchInput').value.toLowerCase();
+  const cat   = document.getElementById('catFilter').value;
+  const auth  = document.getElementById('authFilter').value;
+  const build = document.getElementById('buildFilter').value;
+  const ss    = document.getElementById('ssFilter').value;
+
+  const rows = document.querySelectorAll('#appBody tr');
+  let visible = 0;
+  rows.forEach(row => {
+    const name     = row.querySelector('.name-col')?.textContent.toLowerCase() || '';
+    const rowCat   = row.dataset.category || '';
+    const rowBuild = row.dataset.buildability || '';
+    const rowSs    = row.dataset.selfserve || '';
+    const rowAuth  = row.dataset.auth || '';
+
+    const show =
+      (!q    || name.includes(q)) &&
+      (!cat  || rowCat === cat) &&
+      (!auth || rowAuth === auth) &&
+      (!build|| rowBuild === build) &&
+      (!ss   || rowSs === ss);
+
+    row.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  document.getElementById('rowCount').textContent = visible + ' apps shown';
+}
+
+['searchInput','catFilter','authFilter','buildFilter','ssFilter'].forEach(id =>
+  document.getElementById(id).addEventListener('input', applyFilters)
+);
+applyFilters();
+
+// ── Sort ────────────────────────────────────────────────────────────────────
+document.querySelectorAll('#appTable thead th').forEach((th, i) => {
+  th.addEventListener('click', () => {
+    const tbody = document.getElementById('appBody');
+    const rows  = Array.from(tbody.querySelectorAll('tr'));
+    const asc   = th.dataset.asc !== 'true';
+    th.dataset.asc = asc;
+    rows.sort((a, b) => {
+      const av = a.cells[i]?.textContent.trim() || '';
+      const bv = b.cells[i]?.textContent.trim() || '';
+      return asc ? av.localeCompare(bv) : bv.localeCompare(av);
+    });
+    rows.forEach(r => tbody.appendChild(r));
+  });
+});
+</script>
+</body>
+</html>

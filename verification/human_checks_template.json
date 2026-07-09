@@ -1,0 +1,102 @@
+[
+  {
+    "app_id": 27,
+    "app_name": "Telegram",
+    "docs_url": "https://core.telegram.org/",
+    "field_checked": "primary_auth + self_serve",
+    "agent_answer": "auth=Other | self_serve=partial",
+    "correct_answer": "<<FILL IN AFTER MANUAL CHECK>>",
+    "was_correct": null,
+    "notes": ""
+  },
+  {
+    "app_id": 92,
+    "app_name": "Otter AI",
+    "docs_url": "https://developer-guides.tryotter.com/api-reference/",
+    "field_checked": "primary_auth + self_serve",
+    "agent_answer": "auth=OAuth2 | self_serve=partial",
+    "correct_answer": "<<FILL IN AFTER MANUAL CHECK>>",
+    "was_correct": null,
+    "notes": ""
+  },
+  {
+    "app_id": 1,
+    "app_name": "Salesforce",
+    "docs_url": "https://developer.salesforce.com/docs",
+    "field_checked": "primary_auth + self_serve",
+    "agent_answer": "auth=OAuth2 | self_serve=yes",
+    "correct_answer": "<<FILL IN AFTER MANUAL CHECK>>",
+    "was_correct": null,
+    "notes": ""
+  },
+  {
+    "app_id": 2,
+    "app_name": "HubSpot",
+    "docs_url": "https://developers.hubspot.com/docs",
+    "field_checked": "primary_auth + self_serve",
+    "agent_answer": "auth=OAuth2 | self_serve=yes",
+    "correct_answer": "<<FILL IN AFTER MANUAL CHECK>>",
+    "was_correct": null,
+    "notes": ""
+  },
+  {
+    "app_id": 3,
+    "app_name": "Pipedrive",
+    "docs_url": "https://developers.pipedrive.com/docs/api/v1",
+    "field_checked": "primary_auth + self_serve",
+    "agent_answer": "auth=OAuth2 | self_serve=yes",
+    "correct_answer": "<<FILL IN AFTER MANUAL CHECK>>",
+    "was_correct": null,
+    "notes": ""
+  },
+  {
+    "app_id": 4,
+    "app_name": "Attio",
+    "docs_url": "https://docs.attio.com/docs/overview",
+    "field_checked": "primary_auth + self_serve",
+    "agent_answer": "auth=OAuth2 | self_serve=yes",
+    "correct_answer": "<<FILL IN AFTER MANUAL CHECK>>",
+    "was_correct": null,
+    "notes": ""
+  },
+  {
+    "app_id": 5,
+    "app_name": "Twenty",
+    "docs_url": "https://docs.twenty.com/developers/extend/oauth",
+    "field_checked": "primary_auth + self_serve",
+    "agent_answer": "auth=OAuth2 | self_serve=yes",
+    "correct_answer": "<<FILL IN AFTER MANUAL CHECK>>",
+    "was_correct": null,
+    "notes": ""
+  },
+  {
+    "app_id": 6,
+    "app_name": "Podio",
+    "docs_url": "https://developers.podio.com/",
+    "field_checked": "primary_auth + self_serve",
+    "agent_answer": "auth=OAuth2 | self_serve=yes",
+    "correct_answer": "<<FILL IN AFTER MANUAL CHECK>>",
+    "was_correct": null,
+    "notes": ""
+  },
+  {
+    "app_id": 7,
+    "app_name": "Zoho CRM",
+    "docs_url": "https://www.zoho.com/crm/developer/docs/api/v8/",
+    "field_checked": "primary_auth + self_serve",
+    "agent_answer": "auth=OAuth2 | self_serve=yes",
+    "correct_answer": "<<FILL IN AFTER MANUAL CHECK>>",
+    "was_correct": null,
+    "notes": ""
+  },
+  {
+    "app_id": 8,
+    "app_name": "Close",
+    "docs_url": "https://developer.close.com/api/overview",
+    "field_checked": "primary_auth + self_serve",
+    "agent_answer": "auth=API Key | self_serve=yes",
+    "correct_answer": "<<FILL IN AFTER MANUAL CHECK>>",
+    "was_correct": null,
+    "notes": ""
+  }
+]

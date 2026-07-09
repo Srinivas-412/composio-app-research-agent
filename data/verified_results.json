@@ -1,0 +1,2678 @@
+[
+  {
+    "id": 1,
+    "name": "Salesforce",
+    "category": "CRM and Sales",
+    "one_liner": "Salesforce offers a comprehensive API for CRM and sales integration.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key",
+      "Basic Auth"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Self-service available for API access and integration.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST",
+      "GraphQL"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developer.salesforce.com/docs",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 2,
+    "name": "HubSpot",
+    "category": "CRM and Sales",
+    "one_liner": "HubSpot offers a comprehensive API for CRM and sales.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key",
+      "Other"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "API Key available for limited features.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developers.hubspot.com/docs",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 3,
+    "name": "Pipedrive",
+    "category": "CRM and Sales",
+    "one_liner": "Pipedrive offers a comprehensive RESTful API for CRM integration.",
+    "auth_methods": [
+      "API Key",
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "API token can be obtained manually from the app.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developers.pipedrive.com/docs/api/v1",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": true,
+    "verification_notes": "auth corrected to OAuth2 | 2nd source: https://pipedrive.readme.io/docs/core-api-concepts-authentication"
+  },
+  {
+    "id": 4,
+    "name": "Attio",
+    "category": "CRM and Sales",
+    "one_liner": "Attio offers a powerful REST API for CRM integrations.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key",
+      "Basic Auth"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Generate API keys in developer settings.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": true,
+    "mcp_notes": "https://docs.attio.com/mcp/overview",
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://docs.attio.com/docs/overview",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 5,
+    "name": "Twenty",
+    "category": "CRM and Sales",
+    "one_liner": "Twenty offers a robust API for CRM integration.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Dynamic client registration via OAuth 2.0.",
+    "api_surface": "medium",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://docs.twenty.com/developers/extend/oauth",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 6,
+    "name": "Podio",
+    "category": "CRM and Sales",
+    "one_liner": "Podio offers a comprehensive API for CRM functionalities.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "API key required for access.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developers.podio.com/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 7,
+    "name": "Zoho CRM",
+    "category": "CRM and Sales",
+    "one_liner": "Zoho CRM offers a comprehensive API for integration and automation.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Self Client option available for token generation.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://www.zoho.com/crm/developer/docs/api/v8/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 8,
+    "name": "Close",
+    "category": "CRM and Sales",
+    "one_liner": "Close API offers robust authentication and integration options.",
+    "auth_methods": [
+      "API Key",
+      "OAuth2"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "API keys can be created in account settings.",
+    "api_surface": "medium",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developer.close.com/api/overview",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 9,
+    "name": "Copper",
+    "category": "CRM and Sales",
+    "one_liner": "Copper API offers RESTful access for CRM functionalities.",
+    "auth_methods": [
+      "API Key",
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Generate API keys in System settings.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developer.copper.com/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 10,
+    "name": "DealCloud",
+    "category": "CRM and Sales",
+    "one_liner": "DealCloud offers a comprehensive REST API for CRM and sales.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "no",
+    "self_serve_notes": "API access requires user group permissions.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://api.docs.dealcloud.com/docs",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": true,
+    "verification_notes": "self_serve corrected to no | 2nd source: https://www.intapp.com/dealcloud/"
+  },
+  {
+    "id": 11,
+    "name": "Zendesk",
+    "category": "Support and Helpdesk",
+    "one_liner": "Zendesk offers a comprehensive API for support and helpdesk solutions.",
+    "auth_methods": [
+      "API Key",
+      "OAuth2",
+      "Basic Auth"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "API access available for all plans.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developer.zendesk.com/api-reference/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 12,
+    "name": "Intercom",
+    "category": "Support and Helpdesk",
+    "one_liner": "Intercom provides APIs for customer messaging and support.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Free account for development workspace available.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developers.intercom.com/docs",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 13,
+    "name": "Freshdesk",
+    "category": "Support and Helpdesk",
+    "one_liner": "Freshdesk offers a comprehensive API for support and helpdesk solutions.",
+    "auth_methods": [
+      "API Key",
+      "Basic Auth"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "Available for all plans with API access.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developer.freshdesk.com/api/v1",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 14,
+    "name": "Front",
+    "category": "Support and Helpdesk",
+    "one_liner": "Front offers a robust API for support and helpdesk integrations.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "API tokens can be generated for quick access.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": true,
+    "mcp_notes": "https://dev.frontapp.com/docs/mcp-server",
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://dev.frontapp.com/docs/welcome",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 15,
+    "name": "Pylon",
+    "category": "Support and Helpdesk",
+    "one_liner": "Pylon API enables programmatic access to support data.",
+    "auth_methods": [
+      "Bearer Token"
+    ],
+    "primary_auth": "Bearer Token",
+    "self_serve": "yes",
+    "self_serve_notes": "API tokens can be generated in the dashboard.",
+    "api_surface": "medium",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://docs.usepylon.com/pylon-docs/developer/api",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 16,
+    "name": "LiveAgent",
+    "category": "Support and Helpdesk",
+    "one_liner": "LiveAgent offers a comprehensive API for customer support integration.",
+    "auth_methods": [
+      "API Key",
+      "Other"
+    ],
+    "primary_auth": "Other",
+    "self_serve": "no",
+    "self_serve_notes": "Free trial available for testing API features.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://support.liveagent.com/066804-LiveAgent-API",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": true,
+    "verification_notes": "auth corrected to Other; self_serve corrected to no | 2nd source: "
+  },
+  {
+    "id": 17,
+    "name": "Plain",
+    "category": "Support and Helpdesk",
+    "one_liner": "Plain offers a GraphQL API for support and helpdesk.",
+    "auth_methods": [
+      "Bearer Token"
+    ],
+    "primary_auth": "Bearer Token",
+    "self_serve": "yes",
+    "self_serve_notes": "API key required for access.",
+    "api_surface": "broad",
+    "api_type": [
+      "GraphQL"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": true,
+    "mcp_notes": "https://plain.support.site/article/mcp-server",
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://www.plain.com/docs/graphql/introduction",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 18,
+    "name": "Help Scout",
+    "category": "Support and Helpdesk",
+    "one_liner": "Help Scout offers a comprehensive API for support and helpdesk integration.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "API key and OAuth2 app creation are self-serve.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developer.helpscout.com/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 19,
+    "name": "Gorgias",
+    "category": "Support and Helpdesk",
+    "one_liner": "Gorgias offers a REST API for support integrations.",
+    "auth_methods": [
+      "API Key",
+      "Basic Auth"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "Free access to API credentials for all users.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developers.gorgias.com/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 20,
+    "name": "Gladly",
+    "category": "Support and Helpdesk",
+    "one_liner": "Gladly provides a comprehensive REST API for customer support.",
+    "auth_methods": [
+      "API Key",
+      "Basic Auth"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "API tokens can be generated for self-service.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developer.gladly.com/rest/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 21,
+    "name": "Slack",
+    "category": "Communications and Messaging",
+    "one_liner": "Slack API enables building interactive apps and automating workflows.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Create an app via Slack account.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://docs.slack.dev/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 22,
+    "name": "Twilio",
+    "category": "Communications and Messaging",
+    "one_liner": "Twilio provides a comprehensive API for communications.",
+    "auth_methods": [
+      "API Key",
+      "Basic Auth"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "Self-serve options available for various services.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://www.twilio.com/docs",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 23,
+    "name": "Zoho Cliq",
+    "category": "Communications and Messaging",
+    "one_liner": "Zoho Cliq offers a robust REST API for messaging integration.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Requires registration in Zoho API Console.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://www.zoho.com/cliq/help/restapi/v3/introduction/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 24,
+    "name": "Lark",
+    "category": "Communications and Messaging",
+    "one_liner": "Lark offers a comprehensive API for communication and collaboration.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Access tokens can be obtained via API.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://open.larksuite.com/document/uYjL24iN/uADOy4CM4IjLwgjM",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 25,
+    "name": "Pumble",
+    "category": "Communications and Messaging",
+    "one_liner": "Pumble offers a straightforward API for messaging integrations.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "Available on all plans for API key generation.",
+    "api_surface": "medium",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://pumble.com/help/integrations/automation-workflow-integrations/api-keys-integration/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 26,
+    "name": "Discord",
+    "category": "Communications and Messaging",
+    "one_liner": "Discord API enables integration with messaging and communication features.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Available through bot token and OAuth2.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://docs.discord.com/developers/reference",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 27,
+    "name": "Telegram",
+    "category": "Communications and Messaging",
+    "one_liner": "Telegram offers APIs for messaging and bot development.",
+    "auth_methods": [
+      "Other"
+    ],
+    "primary_auth": "Other",
+    "self_serve": "partial",
+    "self_serve_notes": "Access token required for some features.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "none",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "unknown",
+    "blocker": "Scraping failed for official documentation.",
+    "docs_url": "https://core.telegram.org/",
+    "confidence": 0.3,
+    "needs_human_review": true,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 28,
+    "name": "WhatsApp Business",
+    "category": "Communications and Messaging",
+    "one_liner": "WhatsApp Business API for messaging and customer engagement.",
+    "auth_methods": [
+      "Bearer Token"
+    ],
+    "primary_auth": "Bearer Token",
+    "self_serve": "yes",
+    "self_serve_notes": "Self-serve access via WhatsApp Cloud API.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/overview",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 29,
+    "name": "Aircall",
+    "category": "Communications and Messaging",
+    "one_liner": "Aircall provides a powerful API for communication integration.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Self-serve access through developer portal.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developer.aircall.io/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 30,
+    "name": "Vonage",
+    "category": "Communications and Messaging",
+    "one_liner": "Vonage offers a comprehensive API for communication services.",
+    "auth_methods": [
+      "Basic Auth",
+      "Other"
+    ],
+    "primary_auth": "Other",
+    "self_serve": "yes",
+    "self_serve_notes": "API credentials available in the Vonage Dashboard.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": true,
+    "mcp_notes": "https://developer.vonage.com/en/documentation",
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developer.vonage.com/en/documentation",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 31,
+    "name": "Google Ads",
+    "category": "Marketing Ads Email and Social",
+    "one_liner": "Google Ads API enables programmatic access to Google Ads.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Requires a developer token for access.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developers.google.com/google-ads/api",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 32,
+    "name": "Meta Ads",
+    "category": "Marketing Ads Email and Social",
+    "one_liner": "Meta Ads API enables advertising across Meta platforms.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Access tokens can be generated via Graph API Explorer.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST",
+      "GraphQL"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 33,
+    "name": "LinkedIn Ads",
+    "category": "Marketing Ads Email and Social",
+    "one_liner": "LinkedIn Ads API for marketing solutions and advertising.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "partial",
+    "self_serve_notes": "Requires approval for Marketing API access.",
+    "api_surface": "medium",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": true,
+    "mcp_notes": "https://business.linkedin.com/marketing-solutions/marketing-partners",
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://learn.microsoft.com/en-us/linkedin/marketing/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 34,
+    "name": "GoHighLevel",
+    "category": "Marketing Ads Email and Social",
+    "one_liner": "GoHighLevel offers a comprehensive API for integrations.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Available for all plans with API access.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://help.gohighlevel.com/support/solutions/articles/48001060529-highlevel-api-documentation",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 35,
+    "name": "Mailchimp",
+    "category": "Marketing Ads Email and Social",
+    "one_liner": "Mailchimp offers a comprehensive Marketing API for developers.",
+    "auth_methods": [
+      "API Key",
+      "OAuth2"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "API key generation is available for all plans.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://mailchimp.com/developer/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 36,
+    "name": "Klaviyo",
+    "category": "Marketing Ads Email and Social",
+    "one_liner": "Klaviyo offers robust APIs for marketing automation.",
+    "auth_methods": [
+      "API Key",
+      "OAuth2",
+      "Other"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "Create private API keys in account settings.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developers.klaviyo.com/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 37,
+    "name": "Systeme.io",
+    "category": "Marketing Ads Email and Social",
+    "one_liner": "Systeme.io offers a public API for marketing automation.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "Public API key can be created in settings.",
+    "api_surface": "medium",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://help.systeme.io/article/2329-how-to-use-systeme-io-public-api",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 38,
+    "name": "Pinterest",
+    "category": "Marketing Ads Email and Social",
+    "one_liner": "Pinterest API for managing ads and content.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Developers can register and access the API.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developers.pinterest.com/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 39,
+    "name": "Threads",
+    "category": "Marketing Ads Email and Social",
+    "one_liner": "Threads API enables integration for managing Threads presence.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Requires user access tokens for authentication.",
+    "api_surface": "medium",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developers.facebook.com/documentation/threads",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 40,
+    "name": "SendGrid",
+    "category": "Marketing Ads Email and Social",
+    "one_liner": "SendGrid offers a robust API for email management.",
+    "auth_methods": [
+      "API Key",
+      "Basic Auth"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "API keys can be created in the settings.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://www.twilio.com/docs/sendgrid/for-developers",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 41,
+    "name": "Shopify",
+    "category": "Ecommerce",
+    "one_liner": "Shopify offers extensive APIs for ecommerce development.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key",
+      "Other"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Custom apps can be created via the Shopify admin.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST",
+      "GraphQL"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://shopify.dev/docs/api",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 42,
+    "name": "WooCommerce",
+    "category": "Ecommerce",
+    "one_liner": "WooCommerce offers a comprehensive REST API for developers.",
+    "auth_methods": [
+      "API Key",
+      "Other"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "Users can generate API keys via WordPress admin.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developer.woocommerce.com/docs/apis/rest-api/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 43,
+    "name": "BigCommerce",
+    "category": "Ecommerce",
+    "one_liner": "BigCommerce offers robust APIs for ecommerce development.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Create API accounts in store control panel.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST",
+      "GraphQL"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://docs.bigcommerce.com/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 44,
+    "name": "Salesforce Commerce Cloud",
+    "category": "Ecommerce",
+    "one_liner": "Salesforce Commerce Cloud offers robust APIs for ecommerce development.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Available for B2C Commerce Sandbox instances.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developer.salesforce.com/docs/commerce/commerce-api/overview",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 45,
+    "name": "Magento",
+    "category": "Ecommerce",
+    "one_liner": "Magento offers a robust API for ecommerce solutions.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key",
+      "Basic Auth",
+      "Bearer Token"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Access tokens can be generated for API use.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST",
+      "GraphQL"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developer.adobe.com/commerce/webapi/rest/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 46,
+    "name": "Squarespace",
+    "category": "Ecommerce",
+    "one_liner": "Squarespace offers a robust API for ecommerce integration.",
+    "auth_methods": [
+      "API Key",
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "partial",
+    "self_serve_notes": "Requires Commerce Advanced plan for custom applications.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developers.squarespace.com/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 47,
+    "name": "Ecwid",
+    "category": "Ecommerce",
+    "one_liner": "Ecwid offers a comprehensive REST API for e-commerce solutions.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "No app keys required for REST API access.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://docs.ecwid.com/api-reference",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 48,
+    "name": "Gumroad",
+    "category": "Ecommerce",
+    "one_liner": "Gumroad API enables integration for digital product sales.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Generate access token after registering your application.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://app.gumroad.com/api",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 49,
+    "name": "Amazon Selling Partner",
+    "category": "Ecommerce",
+    "one_liner": "Amazon Selling Partner API enables programmatic access for sellers.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Developers can create private applications.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developer.amazonservices.com/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 50,
+    "name": "Fanbasis",
+    "category": "Ecommerce",
+    "one_liner": "Fanbasis offers a comprehensive API for ecommerce integrations.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "API key available in dashboard for all users.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://apidocs.fan/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 51,
+    "name": "DataForSEO",
+    "category": "Data SEO and Scraping",
+    "one_liner": "DataForSEO provides a REST API for SEO data access.",
+    "auth_methods": [
+      "Basic Auth"
+    ],
+    "primary_auth": "Basic Auth",
+    "self_serve": "yes",
+    "self_serve_notes": "Free account required for API access.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://docs.dataforseo.com/v3/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 52,
+    "name": "SE Ranking",
+    "category": "Data SEO and Scraping",
+    "one_liner": "SE Ranking offers a comprehensive SEO API for data automation.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "API access included in every SE Ranking plan",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": true,
+    "mcp_notes": "https://seranking.com/mcp.html",
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://seranking.com/api.html",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 53,
+    "name": "Ahrefs",
+    "category": "Data SEO and Scraping",
+    "one_liner": "Ahrefs API provides extensive SEO data for developers.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "partial",
+    "self_serve_notes": "Limited free test queries available.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://docs.ahrefs.com/en/api/docs/introduction",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 54,
+    "name": "MrScraper",
+    "category": "Data SEO and Scraping",
+    "one_liner": "MrScraper provides an API for automated web scraping.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "API token can be generated in the dashboard.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://docs.mrscraper.com/docs/features/activating-api",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 55,
+    "name": "Apify",
+    "category": "Data SEO and Scraping",
+    "one_liner": "Apify provides a REST API for data scraping and automation.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "API token available in Apify Console.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://docs.apify.com/api/v2",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 56,
+    "name": "Firecrawl",
+    "category": "Data SEO and Scraping",
+    "one_liner": "Firecrawl provides a powerful API for web scraping and data extraction.",
+    "auth_methods": [
+      "Bearer Token",
+      "Other"
+    ],
+    "primary_auth": "Other",
+    "self_serve": "no",
+    "self_serve_notes": "API key available through dashboard or CLI.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://docs.firecrawl.dev/api-reference/introduction",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": true,
+    "verification_notes": "auth corrected to Other; self_serve corrected to no | 2nd source: "
+  },
+  {
+    "id": 57,
+    "name": "Bright Data",
+    "category": "Data SEO and Scraping",
+    "one_liner": "Bright Data offers APIs for web data collection and scraping.",
+    "auth_methods": [
+      "API Key",
+      "Other"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "5,000 free credits per month, no credit card required.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": true,
+    "mcp_notes": "https://docs.brightdata.com/ai/mcp-server/overview",
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://docs.brightdata.com/introduction",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 58,
+    "name": "Sherlock",
+    "category": "Data SEO and Scraping",
+    "one_liner": "Sherlock API for social media account hunting.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "Requires Apify account and API token.",
+    "api_surface": "medium",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "http://sher-lock.readthedocs.org/en/latest/api_documentation.html",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 59,
+    "name": "Waterfall.io",
+    "category": "Data SEO and Scraping",
+    "one_liner": "Waterfall.io provides a robust API for data enrichment.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "API key required for access to endpoints.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://docs.waterfall.io/v1/introduction",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 60,
+    "name": "Clay",
+    "category": "Data SEO and Scraping",
+    "one_liner": "Clay offers an HTTP API for data integration.",
+    "auth_methods": [
+      "API Key",
+      "Bearer Token"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "Users can save auth credentials in workspace.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://university.clay.com/docs/http-api-integration-overview",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 61,
+    "name": "GitHub",
+    "category": "Developer Infra and Data",
+    "one_liner": "GitHub API enables integrations and data retrieval.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key",
+      "Basic Auth"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Personal access tokens for authentication.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://docs.github.com/en/rest",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 62,
+    "name": "Vercel",
+    "category": "Developer Infra and Data",
+    "one_liner": "Vercel provides a REST API for managing deployments and projects.",
+    "auth_methods": [
+      "Bearer Token"
+    ],
+    "primary_auth": "Bearer Token",
+    "self_serve": "yes",
+    "self_serve_notes": "Access Tokens can be created in account settings.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://vercel.com/docs/rest-api",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 63,
+    "name": "Netlify",
+    "category": "Developer Infra and Data",
+    "one_liner": "Netlify API offers extensive features for developers.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Personal access tokens available for all users.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 64,
+    "name": "Cloudflare",
+    "category": "Developer Infra and Data",
+    "one_liner": "Cloudflare offers a comprehensive API for developers.",
+    "auth_methods": [
+      "API Key",
+      "Other"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "API tokens can be created by users.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developers.cloudflare.com/api/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 65,
+    "name": "Supabase",
+    "category": "Developer Infra and Data",
+    "one_liner": "Supabase provides a comprehensive backend as a service platform.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key",
+      "Other"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "Free tier available with limited features.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST",
+      "GraphQL"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://supabase.com/docs",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 66,
+    "name": "Neo4j",
+    "category": "Developer Infra and Data",
+    "one_liner": "Neo4j provides a robust API for graph databases.",
+    "auth_methods": [
+      "Basic Auth",
+      "Bearer Token"
+    ],
+    "primary_auth": "Bearer Token",
+    "self_serve": "yes",
+    "self_serve_notes": "API keys available for self-managed instances.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://neo4j.com/docs/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 67,
+    "name": "Snowflake",
+    "category": "Developer Infra and Data",
+    "one_liner": "Snowflake provides a comprehensive API for data management.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key",
+      "Other"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Available for all users with an account.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://docs.snowflake.com/en/api-reference",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 68,
+    "name": "MongoDB Atlas",
+    "category": "Developer Infra and Data",
+    "one_liner": "MongoDB Atlas provides a comprehensive API for managing database resources.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Service accounts and API keys for access management.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://www.mongodb.com/docs/atlas/api/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 69,
+    "name": "Datadog",
+    "category": "Developer Infra and Data",
+    "one_liner": "Datadog provides a comprehensive API for monitoring and analytics.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "API keys are unique to your organization.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://docs.datadoghq.com/api/latest/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 70,
+    "name": "Sentry",
+    "category": "Developer Infra and Data",
+    "one_liner": "Sentry provides a comprehensive API for error tracking and performance monitoring.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key",
+      "Bearer Token"
+    ],
+    "primary_auth": "Bearer Token",
+    "self_serve": "yes",
+    "self_serve_notes": "Tokens can be created in user settings.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://docs.sentry.io/api/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 71,
+    "name": "Notion",
+    "category": "Productivity and Project Mgmt",
+    "one_liner": "Notion API enables automation and integration with various tools.",
+    "auth_methods": [
+      "API Key",
+      "OAuth2",
+      "Other"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Public connections require security review for Marketplace listing.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developers.notion.com/guides/get-started/overview",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 72,
+    "name": "Airtable",
+    "category": "Productivity and Project Mgmt",
+    "one_liner": "Airtable offers a flexible API for data integration.",
+    "auth_methods": [
+      "API Key",
+      "Other"
+    ],
+    "primary_auth": "Other",
+    "self_serve": "yes",
+    "self_serve_notes": "Available for all plan types.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://www.airtable.com/developers/web/api/introduction",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 73,
+    "name": "Linear",
+    "category": "Productivity and Project Mgmt",
+    "one_liner": "Linear offers a GraphQL API for project management.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "API keys can be created by members.",
+    "api_surface": "medium",
+    "api_type": [
+      "GraphQL"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://linear.app/docs/api-and-webhooks",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 74,
+    "name": "Jira",
+    "category": "Productivity and Project Mgmt",
+    "one_liner": "Jira offers a comprehensive REST API for project management.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key",
+      "Basic Auth"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "API tokens can be generated for authentication.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developer.atlassian.com/cloud/jira/platform/rest/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 75,
+    "name": "Asana",
+    "category": "Productivity and Project Mgmt",
+    "one_liner": "Asana offers a comprehensive REST API for project management.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key",
+      "Other"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Personal access tokens and OAuth available for developers.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developers.asana.com/reference/rest-api-reference",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 76,
+    "name": "Monday.com",
+    "category": "Productivity and Project Mgmt",
+    "one_liner": "Monday.com offers a comprehensive API for project management.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "Free developer account available for all users.",
+    "api_surface": "broad",
+    "api_type": [
+      "GraphQL"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developer.monday.com/api-reference/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 77,
+    "name": "ClickUp",
+    "category": "Productivity and Project Mgmt",
+    "one_liner": "ClickUp API enables custom workflows and integrations.",
+    "auth_methods": [
+      "API Key",
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Personal API tokens available for individual use.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": true,
+    "mcp_notes": "https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server",
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developer.clickup.com/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 78,
+    "name": "Coda",
+    "category": "Productivity and Project Mgmt",
+    "one_liner": "Coda offers a RESTful API for document management.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "Available for all users with an account.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": true,
+    "mcp_notes": "https://coda.io/resources/guides/getting_started_with_coda_mcp",
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://coda.io/developers",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 79,
+    "name": "Smartsheet",
+    "category": "Productivity and Project Mgmt",
+    "one_liner": "Smartsheet API offers robust project management capabilities.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "Generate access tokens in the Smartsheet UI.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": true,
+    "mcp_notes": "https://developers.smartsheet.com/ai-mcp/smartsheet/mcp-server",
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developers.smartsheet.com/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 80,
+    "name": "Harvest",
+    "category": "Productivity and Project Mgmt",
+    "one_liner": "Harvest API offers robust project management capabilities.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Create a Personal Access Token in Developers section.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://help.getharvest.com/api-v2/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 81,
+    "name": "Stripe",
+    "category": "Finance and Fintech",
+    "one_liner": "Stripe provides a comprehensive API for payment processing.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "No special plan required for API access.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://docs.stripe.com/api",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 82,
+    "name": "Plaid",
+    "category": "Finance and Fintech",
+    "one_liner": "Plaid provides APIs for financial data and account connectivity.",
+    "auth_methods": [
+      "Other",
+      "OAuth2"
+    ],
+    "primary_auth": "Other",
+    "self_serve": "no",
+    "self_serve_notes": "Self-service available through Plaid Link.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://plaid.com/docs/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": true,
+    "verification_notes": "auth corrected to Other; self_serve corrected to no | 2nd source: "
+  },
+  {
+    "id": 83,
+    "name": "Binance",
+    "category": "Finance and Fintech",
+    "one_liner": "Binance offers a comprehensive API for trading and market data.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "API keys can be created in user account settings.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST",
+      "WebSocket"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developers.binance.com/docs/binance-spot-api-docs/README",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 84,
+    "name": "Paygent Connect",
+    "category": "Finance and Fintech",
+    "one_liner": "Paygent Connect offers a comprehensive API for financial integrations.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Developer Portal access required for integration.",
+    "api_surface": "medium",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://docs.payaconnect.com/developers",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 85,
+    "name": "iPayX",
+    "category": "Finance and Fintech",
+    "one_liner": "iPayX offers a robust API for FX auditing.",
+    "auth_methods": [
+      "Bearer Token"
+    ],
+    "primary_auth": "Bearer Token",
+    "self_serve": "yes",
+    "self_serve_notes": "API keys available in iPayX dashboard.",
+    "api_surface": "medium",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": true,
+    "mcp_notes": "https://www.ipayx.ai/docs/mcp-server",
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://www.ipayx.ai/docs/mcp-server",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": true,
+    "verification_notes": "V1: re-research improved confidence"
+  },
+  {
+    "id": 86,
+    "name": "QuickBooks",
+    "category": "Finance and Fintech",
+    "one_liner": "QuickBooks API offers OAuth2 for authentication.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "No specific plan required for API access.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST",
+      "GraphQL"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developer.intuit.com/app/developer/qbo/docs/develop",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 87,
+    "name": "Xero",
+    "category": "Finance and Fintech",
+    "one_liner": "Xero offers a comprehensive API for accounting and finance.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Create an OAuth2 app in the developer portal.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developer.xero.com/documentation/api/accounting/overview",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 88,
+    "name": "Brex",
+    "category": "Finance and Fintech",
+    "one_liner": "Brex offers a comprehensive API for financial management.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Create tokens via Brex dashboard settings.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developer.brex.com/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 89,
+    "name": "Ramp",
+    "category": "Finance and Fintech",
+    "one_liner": "Ramp provides a comprehensive API for financial integrations.",
+    "auth_methods": [
+      "Other",
+      "OAuth2"
+    ],
+    "primary_auth": "Other",
+    "self_serve": "no",
+    "self_serve_notes": "Create credentials in your Ramp account.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": true,
+    "mcp_notes": "https://docs.ramp.com/openapi/developer-api.json",
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://docs.ramp.com/developer-api/v1/overview/introduction",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": true,
+    "verification_notes": "auth corrected to Other; self_serve corrected to no | 2nd source: "
+  },
+  {
+    "id": 90,
+    "name": "PitchBook",
+    "category": "Finance and Fintech",
+    "one_liner": "PitchBook API provides flexible access to financial data.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "partial",
+    "self_serve_notes": "Requires a standalone contract agreement.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://pitchbook.com/help/PitchBook-api",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 91,
+    "name": "NotebookLM",
+    "category": "AI Research and Media",
+    "one_liner": "NotebookLM offers an API for managing notebooks in Google Cloud.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Requires Google Cloud project setup.",
+    "api_surface": "medium",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-notebooks",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 92,
+    "name": "Otter AI",
+    "category": "AI Research and Media",
+    "one_liner": "Otter AI provides a public API for enterprise customers.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "partial",
+    "self_serve_notes": "Contact account manager for access.",
+    "api_surface": "medium",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "possible",
+    "blocker": "Requires account manager contact for access.",
+    "docs_url": "https://developer-guides.tryotter.com/api-reference/",
+    "confidence": 0.7,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 93,
+    "name": "Fathom",
+    "category": "AI Research and Media",
+    "one_liner": "Fathom provides a public API for AI research and media.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Generate an API key and make your first call.",
+    "api_surface": "medium",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developers.fathom.ai/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 94,
+    "name": "Consensus",
+    "category": "AI Research and Media",
+    "one_liner": "Consensus API for academic research and citations.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "Generate API credentials in the web app.",
+    "api_surface": "medium",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://docs.consensus.app/reference",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 95,
+    "name": "Reducto",
+    "category": "AI Research and Media",
+    "one_liner": "Reducto offers a comprehensive API for document processing.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "One-time authentication via browser approval.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "excellent",
+    "has_mcp": true,
+    "mcp_notes": "https://docs.reducto.ai/mcp-server",
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://docs.reducto.ai/overview",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 96,
+    "name": "Devin",
+    "category": "AI Research and Media",
+    "one_liner": "Devin API enables integration and automation for AI applications.",
+    "auth_methods": [
+      "API Key",
+      "Other"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "partial",
+    "self_serve_notes": "Personal Access Tokens in closed beta.",
+    "api_surface": "medium",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://docs.devin.ai/api-reference/overview",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 97,
+    "name": "Higgsfield",
+    "category": "AI Research and Media",
+    "one_liner": "Higgsfield offers an API for AI video generation.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "Sign up for an account to access the API.",
+    "api_surface": "medium",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://cloud.higgsfield.ai/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 98,
+    "name": "Mermaid CLI",
+    "category": "AI Research and Media",
+    "one_liner": "Command-line tool for generating diagrams from Mermaid definitions.",
+    "auth_methods": [
+      "Other"
+    ],
+    "primary_auth": "Other",
+    "self_serve": "no",
+    "self_serve_notes": "No self-serve authentication methods available.",
+    "api_surface": "none",
+    "api_type": [
+      "SDK-only"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://mermaid.ai/open-source/config/mermaidCLI.html",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 99,
+    "name": "YouTube Transcript",
+    "category": "AI Research and Media",
+    "one_liner": "YouTube Transcript API for extracting video transcripts easily.",
+    "auth_methods": [
+      "API Key"
+    ],
+    "primary_auth": "API Key",
+    "self_serve": "yes",
+    "self_serve_notes": "Free tier available with limited usage.",
+    "api_surface": "broad",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": true,
+    "mcp_notes": "https://transcriptapi.com/docs/mcp/chatgpt",
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://transcriptapi.com/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  },
+  {
+    "id": 100,
+    "name": "Grain",
+    "category": "AI Research and Media",
+    "one_liner": "Grain API offers flexible authentication methods for developers.",
+    "auth_methods": [
+      "OAuth2",
+      "API Key",
+      "Other"
+    ],
+    "primary_auth": "OAuth2",
+    "self_serve": "yes",
+    "self_serve_notes": "Tokens can be generated in user settings.",
+    "api_surface": "medium",
+    "api_type": [
+      "REST"
+    ],
+    "api_docs_quality": "good",
+    "has_mcp": false,
+    "mcp_notes": null,
+    "buildability": "ready",
+    "blocker": null,
+    "docs_url": "https://developers.grain.com/",
+    "confidence": 0.9,
+    "needs_human_review": false,
+    "verified": false,
+    "verification_notes": null
+  }
+]
